@@ -1,0 +1,110 @@
+{
+  "expo": {
+    "name": "MediWear",
+    "slug": "mediwear",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/logos.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/logos.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.yourname.mediwear",
+      "buildNumber": "1",
+      "infoPlist": {
+        "UIBackgroundModes": [
+          "background-processing",
+          "background-fetch",
+          "bluetooth-central",
+          "remote-notification"
+        ],
+        "NSBluetoothAlwaysUsageDescription": "MediWear needs Bluetooth to connect to your medication dispenser device.",
+        "NSBluetoothPeripheralUsageDescription": "MediWear needs Bluetooth to communicate with your medication dispenser.",
+        "NSLocationWhenInUseUsageDescription": "MediWear needs location permission to scan for Bluetooth devices."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/logos.png",
+        "backgroundColor": "#ffffff"
+      },
+      "permissions": [
+        "RECEIVE_BOOT_COMPLETED",
+        "WAKE_LOCK",
+        "VIBRATE",
+        "SCHEDULE_EXACT_ALARM",
+        "POST_NOTIFICATIONS",
+        "USE_FULL_SCREEN_INTENT",
+        "BLUETOOTH",
+        "BLUETOOTH_ADMIN",
+        "BLUETOOTH_CONNECT",
+        "BLUETOOTH_SCAN",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION"
+      ],
+      "package": "com.yourname.mediwear",
+      "versionCode": 1,
+      "allowBackup": true,
+      "usesCleartextTraffic": false,
+      "useNextNotificationsApi": true
+    },
+    "notification": {
+      "icon": "./assets/notification-icon.png",
+      "color": "#9D4EDD",
+      "androidMode": "default",
+      "androidCollapsedTitle": "MediWear Reminder"
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#9D4EDD",
+          "defaultChannel": "medication-reminders",
+          "sounds": []
+        }
+      ],
+      [
+        "react-native-ble-plx",
+        {
+          "isBackgroundEnabled": true,
+          "modes": [
+            "peripheral",
+            "central"
+          ],
+          "bluetoothAlwaysPermission": "Allow MediWear to connect to your medication dispenser device"
+        }
+      ],
+      "expo-font",
+      "expo-asset"
+    ],
+    "web": {
+      "favicon": "./assets/logos.png",
+      "bundler": "metro"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "806908eb-b9b9-43fc-aa94-f7f9548fb27d"
+      }
+    },
+    "owner": "lorenmay_24",
+    "updates": {
+      "fallbackToCacheTimeout": 0,
+      "url": "https://u.expo.dev/806908eb-b9b9-43fc-aa94-f7f9548fb27d"
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "expo.doctor.reactNativeDirectoryCheck.exclude": [
+      "react-native-vector-icons"
+    ]
+  }
+}
